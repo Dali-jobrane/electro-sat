@@ -24,7 +24,7 @@ const WORDS = {
     f4: 'Dans votre langue', f4t: 'Arabe, français et anglais. Il suit la langue de la TV.',
     f5: 'Mis à jour avec votre accord', f5t: 'Il vous prévient quand une version sort, et vous l’installez depuis l’écran.',
     devices: 'Compatible avec', android: 'Android 8.0 ou plus récent. La version est indiquée dans les paramètres de l’appareil, sous « À propos ».',
-    contact: 'Besoin d’aide ?', share: 'Partager cette page', copied: 'Lien copié', source: 'Code source et licence (GPL-3.0)', version: 'Version {0}',
+    contact: 'Besoin d’aide ?', share: 'Partager cette page', copied: 'Lien copié', version: 'Version {0}',
     phone: 'Téléphone', website: 'Site web', email: 'E-mail', language: 'Langue',
     fine: 'Android TV et Google TV sont des marques de Google LLC. Downloader est une application d’AFTVnews. Electro-Sat n’est affilié à aucun des deux.',
     tv: ['Votre TV', 'Votre appli TV'], films: ['Favori', 'Films'], music: ['Favori', 'Musique'], photos: ['Favori', 'Photos']
@@ -52,7 +52,7 @@ const WORDS = {
     f4: 'In your language', f4t: 'Arabic, French and English. It follows the TV’s language.',
     f5: 'Updates when you agree', f5t: 'It tells you when a new version is out, and you install it from the same screen.',
     devices: 'Works on', android: 'Needs Android 8.0 or newer. You can find the version in the device’s settings, under About.',
-    contact: 'Need help?', share: 'Share this page', copied: 'Link copied', source: 'Source code and licence (GPL-3.0)', version: 'Version {0}',
+    contact: 'Need help?', share: 'Share this page', copied: 'Link copied', version: 'Version {0}',
     phone: 'Phone', website: 'Website', email: 'Email', language: 'Language',
     fine: 'Android TV and Google TV are trademarks of Google LLC. Downloader is an app by AFTVnews. Electro-Sat is not affiliated with either.',
     tv: ['Your TV', 'Your TV app'], films: ['Favourite app', 'Films'], music: ['Favourite app', 'Music'], photos: ['Favourite app', 'Photos']
