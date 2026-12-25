@@ -2,13 +2,11 @@
 
 صفحة تعريف وتنزيل Electro-Sat، شاشة رئيسية خفيفة لأجهزة Android TV وGoogle TV وأندرويد بوكس.
 
-**https://dali-jobrane.github.io/electro-sat/**
+**https://electro-sat.pages.dev**
 
-رقم التنزيل في تطبيق Downloader: **5586220**
+- `site/` is the page; electro-sat.pages.dev reads it from here within a few minutes. `site/index.html` holds the Arabic text and `site/page.js` holds French and English.
+- `/app` on that address always gives the newest official version.
+- After changing `style.css` or `page.js`, raise its `?v=` number in `site/index.html`.
+- `update-site.bat` publishes this folder from the owner's computer. The root `index.html` only sends visitors of the old address on.
 
-- `index.html` holds the Arabic text; `page.js` holds French and English.
-- The contacts and the version number are read from the [launcher's project](https://github.com/Dali-jobrane/electro-sat-launcher), so its dashboard also changes them here.
-- After changing `style.css` or `page.js`, raise its `?v=` number in `index.html`.
-- `update-site.bat` publishes this folder from the owner's computer.
-
-Typeface: Readex Pro, SIL Open Font License 1.1 (`ReadexPro-OFL.txt`).
+Typeface: Readex Pro, SIL Open Font License 1.1 (`site/ReadexPro-OFL.txt`).
