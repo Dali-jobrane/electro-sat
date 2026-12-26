@@ -111,12 +111,11 @@ function draw() {
     return link;
   }));
   judge();
-  Demo.set({language, version, contacts: contacts.map(contact => ({...contact, name: contact.label || NAMES[contact.type] || words[contact.type]})), pickLanguage: choose});
 }
 function choose(next) {
   language = next;
   try { localStorage.setItem('site-language', language); } catch (_) { /* it lasts until the page closes */ }
-  draw();
+  draw(); Demo.speak(language);
 }
 $('language').addEventListener('change', event => choose(event.target.value));
 
@@ -145,11 +144,12 @@ function readContact({type, value, label, enabled}) {
   else return null;
   return contact;
 }
+const tell = () => Demo.set({version, contacts: contacts.map(contact => ({...contact, name: contact.label || NAMES[contact.type] || ''}))});
 const get = url => fetch(url).then(answer => { if (!answer.ok) throw new Error(answer.status); return answer.json(); });
 get('/contact.json')
-  .then(data => { contacts = data.links.map(readContact).filter(Boolean); draw(); }).catch(() => {});
+  .then(data => { contacts = data.links.map(readContact).filter(Boolean); draw(); tell(); }).catch(() => {});
 get('/version.json')
-  .then(data => { version = String(data.version); draw(); }).catch(() => {});
+  .then(data => { version = String(data.version); draw(); tell(); }).catch(() => {});
 
 let shareTimer = 0;
 $('share').addEventListener('click', async () => {
@@ -161,4 +161,4 @@ $('share').addEventListener('click', async () => {
     clearTimeout(shareTimer); shareTimer = setTimeout(() => { $('share').textContent = WORDS[language].share; }, 2500);
   } catch (_) { /* closed without sharing */ }
 });
-draw();
+draw(); Demo.speak(language);

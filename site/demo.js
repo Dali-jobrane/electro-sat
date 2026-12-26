@@ -1,6 +1,7 @@
 'use strict';
 // A working copy of the launcher's screens for the page: the same layout, words and focus as on the TV.
-// Its apps are only examples. page.js calls Demo.set() with the language, the version and the contacts.
+// Its apps are only examples. page.js calls Demo.set() with the version and the contacts, and
+// Demo.speak() with the page's language. A language chosen on the TV changes the TV alone.
 const Demo = (() => {
   const ICONS = {
     tv: 'M4,8h16v11h-16z M8.5,3.5l3.5,4.5l3.5,-4.5', apps: 'M4.5,4.5h5v5h-5z M14.5,4.5h5v5h-5z M4.5,14.5h5v5h-5z M14.5,14.5h5v5h-5z',
@@ -26,29 +27,30 @@ const Demo = (() => {
       store: 'متجر التطبيقات', storeInfo: 'تطبيقات اختارتها لك إلكتروسات', settings: 'الإعدادات', settingsInfo: 'اللغة وتطبيق التلفاز والتحديثات', contact: 'تواصل معنا', contactInfo: 'امسح الرمز وتواصل مع إلكتروسات من هاتفك',
       scan: 'امسح الرمز بهاتفك', scanInfo: 'افتح كاميرا هاتفك ووجّهها إلى الرمز.', noContact: 'لا توجد وسائل تواصل بعد', gear: 'إعدادات التلفاز', gearInfo: 'الواي فاي والصوت والصورة والحسابات', install: 'تثبيت', open: 'فتح', example: 'تطبيق للتجربة', installed: 'مثبّت', cancel: 'اضغط مطولًا للإلغاء',
       pickTv: 'اختر تطبيق التلفاز', pickFavorite: 'أضف إلى الشاشة الرئيسية', pickHint: 'اضغط OK للفتح', move: 'تغيير المكان', moveHint: 'حرّكه بـ ◀ ▶ ثم اضغط OK', remove: 'إزالة من الرئيسية', addHome: 'إضافة إلى الرئيسية', useTv: 'اجعله تطبيق التلفاز', changeTv: 'تغيير تطبيق التلفاز',
-      language: 'اللغة', name: 'العربية', tvApp: 'تطبيق التلفاز', start: 'البدء بإلكتروسات', startInfo: 'لتظهر هذه الشاشة عند تشغيل التلفاز أو الضغط على زر الرئيسية', on: 'مفعّل', off: 'اضغط OK للتفعيل', updates: 'تحديث إلكتروسات', version: 'الإصدار {0}', check: 'تحقق الآن', checking: 'جارٍ التحقق…', current: 'محدَّث',
+      language: 'اللغة', phone: 'الهاتف', website: 'الموقع', email: 'البريد الإلكتروني', name: 'العربية', tvApp: 'تطبيق التلفاز', start: 'البدء بإلكتروسات', startInfo: 'لتظهر هذه الشاشة عند تشغيل التلفاز أو الضغط على زر الرئيسية', on: 'مفعّل', off: 'اضغط OK للتفعيل', updates: 'تحديث إلكتروسات', version: 'الإصدار {0}', check: 'تحقق الآن', checking: 'جارٍ التحقق…', current: 'محدَّث',
       opened: 'هنا يفتح التطبيق على تلفازك. اضغط زر الرجوع.', openedTv: 'هنا تفتح إعدادات تلفازك. اضغط زر الرجوع.'},
     fr: {live: 'TV en direct', films: 'Films', music: 'Musique', photos: 'Photos', news: 'Infos', sport: 'Sport', kids: 'Enfants', games: 'Jeux', radio: 'Radio',
       eyebrow: 'Votre TV', favorite: 'App favorite', hint: 'OK pour ouvrir  ·  OK maintenu pour les options', add: 'Ajouter une app', addInfo: 'Pour la garder à portée de main', apps: 'Toutes les apps', appsInfo: 'Tout ce qui est installé sur cette TV', appsHint: 'Maintenez OK sur une app pour les options',
       store: 'Boutique d’apps', storeInfo: 'Des apps choisies pour vous par Electro-Sat', settings: 'Réglages', settingsInfo: 'Langue, app TV et mises à jour', contact: 'Nous contacter', contactInfo: 'Scannez un code et joignez Electro-Sat depuis votre téléphone',
       scan: 'Scannez avec votre téléphone', scanInfo: 'Ouvrez l’appareil photo du téléphone et visez le code.', noContact: 'Aucun contact pour le moment', gear: 'Réglages de la TV', gearInfo: 'Wi-Fi, son, image et comptes', install: 'Installer', open: 'Ouvrir', example: 'App d’exemple', installed: 'Installée', cancel: 'OK maintenu pour annuler',
       pickTv: 'Choisir l’app TV', pickFavorite: 'Ajouter à l’accueil', pickHint: 'Appuyez sur OK pour ouvrir', move: 'Déplacer', moveHint: '◀ ▶ pour déplacer, puis OK', remove: 'Retirer de l’accueil', addHome: 'Ajouter à l’accueil', useTv: 'Utiliser comme app TV', changeTv: 'Changer l’app TV',
-      language: 'Langue', name: 'Français', tvApp: 'App TV', start: 'Démarrer sur Electro-Sat', startInfo: 'Afficher cet écran au démarrage ou avec la touche Accueil', on: 'Activé', off: 'Appuyez sur OK pour activer', updates: 'Mise à jour d’Electro-Sat', version: 'Version {0}', check: 'Vérifier', checking: 'Vérification…', current: 'À jour',
+      language: 'Langue', phone: 'Téléphone', website: 'Site web', email: 'E-mail', name: 'Français', tvApp: 'App TV', start: 'Démarrer sur Electro-Sat', startInfo: 'Afficher cet écran au démarrage ou avec la touche Accueil', on: 'Activé', off: 'Appuyez sur OK pour activer', updates: 'Mise à jour d’Electro-Sat', version: 'Version {0}', check: 'Vérifier', checking: 'Vérification…', current: 'À jour',
       opened: 'L’app s’ouvre ici sur votre TV. Appuyez sur Retour.', openedTv: 'Les réglages de votre TV s’ouvrent ici. Appuyez sur Retour.'},
     en: {live: 'Live TV', films: 'Films', music: 'Music', photos: 'Photos', news: 'News', sport: 'Sport', kids: 'Kids', games: 'Games', radio: 'Radio',
       eyebrow: 'Your TV', favorite: 'Favourite app', hint: 'OK to open  ·  hold OK for options', add: 'Add an app', addInfo: 'Keep it here, one press away', apps: 'All apps', appsInfo: 'Everything installed on this TV', appsHint: 'Hold OK on an app for options',
       store: 'App store', storeInfo: 'Apps chosen for you by Electro-Sat', settings: 'Settings', settingsInfo: 'Language, TV app and updates', contact: 'Contact us', contactInfo: 'Scan a code and reach Electro-Sat from your phone',
       scan: 'Scan with your phone', scanInfo: 'Open your phone’s camera and point it at the code.', noContact: 'No contact details yet', gear: 'TV settings', gearInfo: 'Wi-Fi, sound, picture and accounts', install: 'Install', open: 'Open', example: 'Example app', installed: 'Installed', cancel: 'Hold OK to cancel',
       pickTv: 'Choose the TV app', pickFavorite: 'Add to the home screen', pickHint: 'Press OK to open', move: 'Move', moveHint: '◀ ▶ to move, then OK', remove: 'Remove from home', addHome: 'Add to home', useTv: 'Use as TV app', changeTv: 'Change TV app',
-      language: 'Language', name: 'English', tvApp: 'TV app', start: 'Start with Electro-Sat', startInfo: 'Show this screen when the TV turns on or Home is pressed', on: 'On', off: 'Press OK to turn on', updates: 'Electro-Sat update', version: 'Version {0}', check: 'Check now', checking: 'Checking…', current: 'Up to date',
+      language: 'Language', phone: 'Phone', website: 'Website', email: 'Email', name: 'English', tvApp: 'TV app', start: 'Start with Electro-Sat', startInfo: 'Show this screen when the TV turns on or Home is pressed', on: 'On', off: 'Press OK to turn on', updates: 'Electro-Sat update', version: 'Version {0}', check: 'Check now', checking: 'Checking…', current: 'Up to date',
       opened: 'The app opens here on your TV. Press Back.', openedTv: 'Your TV’s settings open here. Press Back.'}
   };
   const box = document.getElementById('screen'), said = document.getElementById('said'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = WORDS.en, language = 'en', version = '', contacts = [], pickLanguage = () => {};
+  let t = WORDS.en, language = 'en', version = '', contacts = [];
   let installed = ['live', 'films', 'music', 'photos', 'news'], favorites = ['films', 'music', 'photos'], tvApp = 'live', starts = false, checked = '';
   const SHOP = ['sport', 'kids', 'games', 'radio'], loading = {};
   let stack = [{page: 'home', key: 'tv'}], items = [], now = null, moving = '', used = false, dockKey = 'tv';
   const top = () => stack[stack.length - 1];
+  const nameOf = contact => contact.name || t[contact.type];
 
   function el(tag, className, ...children) { const node = document.createElement(tag); node.className = className; node.append(...children); return node; }
   function icon(name) {
@@ -197,7 +199,7 @@ const Demo = (() => {
       if (detail) copy.append(el('small', '', detail));
       body.append(item(el('div', 'd-row', icon(picture), copy, end), key, {act, say: () => `${label}. ${value}`}));
     };
-    row('language', 'language', t.language, '', t.name, () => { const all = Object.keys(WORDS); pickLanguage(all[(all.indexOf(language) + 1) % all.length]); });
+    row('language', 'language', t.language, '', t.name, () => go('languages', {key: language}));
     row('tvapp', 'tv', t.tvApp, '', t[tvApp], () => go('apps', {pick: 'tv'}));
     row('start', 'home', t.start, t.startInfo, starts ? t.on : t.off, () => { starts = !starts; draw(); }, !starts);
     row('updates', 'update', t.updates, version && t.version.replace('{0}', version), checked ? t[checked] : t.check, () => {
@@ -211,7 +213,7 @@ const Demo = (() => {
     for (const contact of contacts) {
       const value = el('b', '', contact.shown); value.dir = 'ltr';
       const show = () => code.replaceChildren(qr(contact.href));
-      list.append(item(el('div', 'd-row', icon({website: 'language', facebook: 'people', instagram: 'photos', tiktok: 'films', youtube: 'films'}[contact.type] || 'contact'), el('div', '', el('small', '', contact.name), value)), contact.href, {act: show, focus: show, say: () => `${contact.name}. ${contact.shown}`}));
+      list.append(item(el('div', 'd-row', icon({website: 'language', facebook: 'people', instagram: 'photos', tiktok: 'films', youtube: 'films'}[contact.type] || 'contact'), el('div', '', el('small', '', nameOf(contact)), value)), contact.href, {act: show, focus: show, say: () => `${nameOf(contact)}. ${contact.shown}`}));
     }
     body.append(code, list);
   }
@@ -229,16 +231,29 @@ const Demo = (() => {
     }
     screen.append(el('div', 'd-shade', el('div', 'd-sheet', tint(el('div', 'd-name', iconOf(app), el('b', '', t[app])), COLORS[app]), list)));
   }
+  function drawLanguages(screen) {
+    const list = el('div', 'd-options');
+    for (const code of Object.keys(WORDS)) {
+      const name = WORDS[code].name;
+      list.append(item(el('div', 'd-row' + (code === language ? ' chosen' : ''), icon('language'), el('b', '', name)), code, {act: () => { stack.pop(); speak(code); }, say: () => name}));
+    }
+    screen.append(el('div', 'd-shade', el('div', 'd-sheet', el('div', 'd-name', el('b', '', t.language)), list)));
+  }
+  function speak(code) {
+    language = code; t = WORDS[code];
+    for (const node of [box, said]) { node.lang = code; node.dir = code === 'ar' ? 'rtl' : 'ltr'; }
+    draw(!used);
+  }
   function drawApp(screen, {app}) {
     const gear = app === 'gear', name = gear ? t.gear : t[app], words = gear ? t.openedTv : t.opened;
     screen.append(item(tint(el('div', 'd-app', gear ? icon('gear') : iconOf(app), el('b', '', name), el('p', '', words)), gear ? '#3a4b6b' : COLORS[app]), 'app', {say: () => `${name}. ${words}`}));
   }
-  const DRAW = {home: drawHome, apps: drawApps, store: drawStore, settings: drawSettings, contact: drawContact, options: drawOptions, app: drawApp};
+  const DRAW = {home: drawHome, apps: drawApps, store: drawStore, settings: drawSettings, contact: drawContact, options: drawOptions, languages: drawLanguages, app: drawApp};
   function draw(quiet) {
     items = []; now = null;
     const {page, key} = top(), screens = [];
     // The options lie over the screen they belong to.
-    if (page === 'options') { const under = el('div', 'd-screen'); DRAW[stack[stack.length - 2].page](under, stack[stack.length - 2]); screens.push(under); const first = items.find(i => i.key === stack[stack.length - 2].key); if (first && first.focus) first.focus(); items = []; }
+    if (page === 'options' || page === 'languages') { const under = el('div', 'd-screen'); DRAW[stack[stack.length - 2].page](under, stack[stack.length - 2]); screens.push(under); const first = items.find(i => i.key === stack[stack.length - 2].key); if (first && first.focus) first.focus(); items = []; }
     const screen = el('div', 'd-screen s-' + page); screens.push(screen);
     DRAW[page](screen, top());
     box.replaceChildren(...screens);
@@ -313,38 +328,66 @@ const Demo = (() => {
     else if (key === 'ok') press();
     else step(key);
   }
-  let timer = 0, held = false;
-  const down = () => { used = true; held = false; clearTimeout(timer); timer = setTimeout(() => { held = true; hold(); }, 550); };
-  const up = () => { clearTimeout(timer); if (!held) press(); held = false; };
-  const drop = () => { clearTimeout(timer); held = true; };
+  // One press is one press, whether it comes from a finger, a mouse or a key: what happens is decided by the
+  // press and its release, and the "click" that browsers send afterwards counts only when it came alone.
+  let timer = 0, state = '';   // '' (nothing is pressed), 'down' or 'held'
+  const down = () => { used = true; clearTimeout(timer); state = 'down'; timer = setTimeout(() => { if (state === 'down') { state = 'held'; hold(); } }, 550); };
+  const up = () => { clearTimeout(timer); const short = state === 'down'; state = ''; if (short) press(); };
+  const drop = () => { clearTimeout(timer); state = ''; };
   for (const button of document.querySelectorAll('#remote [data-key]')) {
-    const key = button.dataset.key;
-    if (key !== 'ok') { button.addEventListener('click', () => send(key)); continue; }
-    let pointer = false;
-    button.addEventListener('pointerdown', event => { if (event.button) return; pointer = true; down(); });
-    button.addEventListener('pointerup', () => { if (pointer) up(); });
-    for (const lost of ['pointercancel', 'pointerleave']) button.addEventListener(lost, () => { if (pointer) drop(); pointer = false; });
-    button.addEventListener('click', () => { if (!pointer) send('ok'); pointer = false; }); // a keyboard or a screen reader
+    const key = button.dataset.key, moves = ['up', 'down', 'left', 'right'].includes(key);
+    let pressed = -1, last = 0, again = 0;
+    const end = () => { clearTimeout(again); clearInterval(again); pressed = -1; last = performance.now(); button.classList.remove('in'); };
+    button.addEventListener('pointerdown', event => {
+      if (event.button || pressed !== -1) return;
+      pressed = event.pointerId; button.classList.add('in');
+      if (key === 'ok') { down(); return; }
+      send(key);
+      if (moves) again = setTimeout(() => { again = setInterval(() => step(key), 170); }, 480); // an arrow that is held keeps moving
+    });
+    button.addEventListener('pointerup', event => { if (event.pointerId !== pressed) return; end(); if (key === 'ok') up(); });
+    for (const lost of ['pointercancel', 'pointerleave']) button.addEventListener(lost, event => { if (event.pointerId !== pressed) return; end(); if (key === 'ok') drop(); });
+    button.addEventListener('click', () => { if (pressed === -1 && performance.now() - last > 700) send(key); }); // a keyboard or a screen reader
     button.addEventListener('contextmenu', event => event.preventDefault());
   }
+  const keyOf = event => event.ctrlKey || event.metaKey || event.altKey ? '' : KEYS[event.key] || '';
   box.addEventListener('keydown', event => {
-    const key = KEYS[event.key];
-    if (!key || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (key === 'back' && stack.length === 1 && !moving) return;
+    const key = keyOf(event);
+    if (!key || (key === 'back' && stack.length === 1 && !moving)) return;
     event.preventDefault();
     if (key !== 'ok') send(key); else if (!event.repeat) down();
   });
-  box.addEventListener('keyup', event => { if (KEYS[event.key] === 'ok') up(); });
-  let touched = null;
+  box.addEventListener('keyup', event => { if (keyOf(event) === 'ok' && state) up(); else if (KEYS[event.key] === 'ok') drop(); });
+  box.addEventListener('blur', drop);
+  // The arrows go on working after a button of the remote was pressed with the mouse.
+  document.getElementById('remote').addEventListener('keydown', event => {
+    const key = keyOf(event);
+    if (!key || key === 'ok' || (key === 'back' && stack.length === 1 && !moving)) return;
+    event.preventDefault(); send(key);
+  });
+  // A finger or the mouse on the TV itself. A finger that slides scrolls the page and presses nothing.
+  let touched = null, finger = -1, from = [0, 0];
   box.addEventListener('pointerdown', event => {
-    if (event.button) return;
+    if (event.button || finger !== -1) return;
     touched = items.find(i => i.node.contains(event.target)) || null;
     if (!touched) return;
+    finger = event.pointerId; from = [event.clientX, event.clientY];
     if (moving && touched.key !== moving) { moving = ''; draw(); touched = null; return; }
-    focus(touched); down();
+    if (event.pointerType === 'mouse') focus(touched);
+    clearTimeout(timer); state = 'down'; used = true;
+    const one = touched;
+    timer = setTimeout(() => { if (state === 'down') { state = 'held'; focus(items.find(i => i.key === one.key)); hold(); } }, 550);
   });
-  box.addEventListener('pointerup', () => { if (touched) up(); touched = null; });
-  for (const lost of ['pointercancel', 'pointerleave']) box.addEventListener(lost, () => { if (touched) drop(); touched = null; });
+  const leave = event => { if (event.pointerId !== finger) return; finger = -1; touched = null; drop(); };
+  box.addEventListener('pointermove', event => { if (event.pointerId === finger && Math.hypot(event.clientX - from[0], event.clientY - from[1]) > 12 && state === 'down') { drop(); touched = null; } });
+  box.addEventListener('pointerup', event => {
+    if (event.pointerId !== finger) return;
+    const one = touched, short = state === 'down';
+    leave(event);
+    const target = one && short && items.find(i => i.key === one.key);
+    if (target) { focus(target); press(); }
+  });
+  for (const lost of ['pointercancel', 'pointerleave']) box.addEventListener(lost, leave);
   box.addEventListener('contextmenu', event => event.preventDefault());
 
   // Until somebody takes the remote, the focus walks along the row by itself.
@@ -358,6 +401,7 @@ const Demo = (() => {
   setInterval(() => { const clock = box.querySelector('.d-clock b'); if (clock) clock.textContent = new Date().toLocaleTimeString('en-GB', {hour: '2-digit', minute: '2-digit'}); }, 20000);
 
   return {
-    set(state) { ({version, contacts, pickLanguage} = state); language = state.language; t = WORDS[language]; if (!contacts.length && top().page === 'contact') stack.pop(); draw(!used); }
+    speak,
+    set(news) { ({version, contacts} = news); if (!contacts.length && top().page === 'contact') stack.pop(); draw(!used); }
   };
 })();
