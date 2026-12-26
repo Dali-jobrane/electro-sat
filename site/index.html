@@ -20,12 +20,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="preload" href="readex-bold.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="page.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="demo.js?v=1" defer></script>
+  <script src="page.js?v=5" defer></script>
 </head>
 <body>
   <header>
     <a class="brand" href="#top"><img src="logo.png" width="440" height="151" alt="Electro-Sat"></a>
+    <a class="chip" id="chip" href="#install" tabindex="-1"><small>Downloader</small> <b dir="ltr">8261593</b></a>
+    <a class="jump" href="#demo" data-t="try">جرّبه</a>
     <a class="jump" href="#install" data-t="nav">طريقة التثبيت</a>
     <select id="language" aria-label="اللغة"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select>
   </header>
@@ -35,29 +38,55 @@
       <div class="pitch">
         <h1 data-t="title">شاشة رئيسية خفيفة لتلفازك</h1>
         <p class="lead" data-t="lead">تلفازك وتطبيقاتك المفضلة في شاشة واحدة واضحة. لانشر لأجهزة أندرويد، حجمه أقل من 1 ميغابايت.</p>
-        <div class="code">
-          <p id="code-label" data-t="code">اكتب هذا الرقم في تطبيق Downloader</p>
-          <p class="keys" dir="ltr" role="img" aria-label="8261593"><b>8</b><b>2</b><b>6</b><b>1</b><b>5</b><b>9</b><b>3</b></p>
-        </div>
         <div class="actions">
           <a class="button" href="#install" data-t="how">كيف أثبّته؟</a>
           <a class="plain" href="/app"><span data-t="apk">تنزيل ملف APK مباشرة</span></a>
         </div>
       </div>
-      <div class="tv" aria-hidden="true">
-        <div class="screen">
-          <div class="tv-top"><img src="logo.png" alt=""><span dir="ltr" id="clock">20:30</span></div>
-          <p class="tv-eyebrow" id="tv-eyebrow">تلفازك</p>
-          <p class="tv-title" id="tv-title">تطبيق التلفاز</p>
-          <div class="tv-row" id="tv-row">
-            <i class="on" data-n="tv"><svg viewBox="0 0 24 24"><path d="M3.5 7h17v12h-17zM8 3l4 4 4-4"/></svg></i>
-            <i data-n="films"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 1 1 0-17M10 8.5l5.5 3.5-5.5 3.5z"/></svg></i>
-            <i data-n="music"><svg viewBox="0 0 24 24"><path d="M9.5 17.5v-12l9-2v12M9.5 17.5a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0M18.5 15.5a2.7 2.7 0 1 1-5.4 0 2.7 2.7 0 1 1 5.4 0"/></svg></i>
-            <i data-n="photos"><svg viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17zM3.5 16l5-5 4 4 3-3 5 5M15.5 9h.01"/></svg></i>
-            <i></i>
-          </div>
-          <div class="tv-pills"><span data-t="p1">كل التطبيقات</span><span data-t="p2">المتجر</span><span data-t="p3">الإعدادات</span><span data-t="p4">تواصل معنا</span></div>
+      <div class="code" id="code">
+        <p data-t="code">اكتب هذا الرقم في تطبيق Downloader</p>
+        <p class="keys" dir="ltr" role="img" aria-label="8261593"><b>8</b><b>2</b><b>6</b><b>1</b><b>5</b><b>9</b><b>3</b></p>
+      </div>
+    </section>
+
+    <section class="demo" id="demo">
+      <div class="demo-head">
+        <h2 data-t="demo">جرّبه قبل أن تثبّته</h2>
+        <p data-t="demot">هذه نسخة تعمل من الشاشة نفسها. استعمل الريموت أو أسهم لوحة المفاتيح، أو المس التلفاز.</p>
+      </div>
+      <div class="set">
+        <div class="tv"><div class="screen" id="screen" tabindex="0" role="application" data-label="tvlabel" aria-describedby="said"></div></div>
+        <p class="said" id="said" aria-live="off"></p>
+      </div>
+      <div class="remote" id="remote" dir="ltr">
+        <button type="button" class="r-back" data-key="back" data-label="back"><svg viewBox="0 0 24 24"><path d="M9 6l-5 5 5 5M4.5 11h10a5 5 0 0 1 0 10h-3"/></svg></button>
+        <div class="pad">
+          <button type="button" class="r-up" data-key="up" data-label="up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+          <button type="button" class="r-left" data-key="left" data-label="left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <button type="button" class="r-ok" data-key="ok">OK</button>
+          <button type="button" class="r-right" data-key="right" data-label="right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button type="button" class="r-down" data-key="down" data-label="down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
         </div>
+        <button type="button" class="r-home" data-key="home" data-label="home"><svg viewBox="0 0 24 24"><path d="M4.5 11l7.5-6.5 7.5 6.500M6.5 9.5v10h11v-10"/></svg></button>
+      </div>
+      <ul class="ideas">
+        <li data-t="i1">اضغط OK مطولا على تطبيق لتغيير مكانه أو إزالته.</li>
+        <li data-t="i2">افتح المتجر وثبّت تطبيقا.</li>
+        <li data-t="i3">من الإعدادات، غيّر اللغة وتطبيق التلفاز.</li>
+      </ul>
+      <p class="fine" data-t="sample">التطبيقات هنا للتجربة فقط. على تلفازك تظهر تطبيقاتك أنت.</p>
+    </section>
+
+    <section class="fits" id="fits">
+      <h2 data-t="fits">هل يعمل على جهازك؟</h2>
+      <div class="fits-in">
+        <div class="kinds" id="kinds" role="radiogroup">
+          <label><input type="radio" name="kind" value="1" checked><span data-t="k1">تلفاز Android TV أو Google TV</span></label>
+          <label><input type="radio" name="kind" value="2"><span data-t="k2">أندرويد بوكس</span></label>
+          <label><input type="radio" name="kind" value="3"><span data-t="k3">تلفاز Samsung أو LG</span></label>
+          <label><input type="radio" name="kind" value="4"><span data-t="k4">لا أعرف</span></label>
+        </div>
+        <div class="answer" aria-live="polite"><p class="verdict" id="verdict"></p><p id="reason"></p></div>
       </div>
     </section>
 
@@ -76,6 +105,8 @@
         <details><summary data-t="h2">لا يسمح لي التلفاز بالتثبيت</summary><p data-t="h2t">افتح إعدادات التلفاز، ثم التطبيقات، ثم الأمان والقيود، ثم مصادر غير معروفة، وفعّل Downloader. إن لم تجدها، فعّل وضع المطوّر أولا: من «حول» اضغط سبع مرات على رقم الإصدار (Build).</p></details>
         <details><summary data-t="h3">زر الرئيسية ما زال يفتح الشاشة القديمة</summary><p data-t="h3t">بعض الأجهزة، خصوصا التي عليها Google TV، لا تسمح بتغيير الشاشة الرئيسية. افتح Electro-Sat منها كأي تطبيق.</p></details>
         <details><summary data-t="h4">أريد الرجوع إلى شاشتي القديمة</summary><p data-t="h4t">احذف Electro-Sat من إعدادات التلفاز كأي تطبيق، فتعود الشاشة القديمة وتبقى تطبيقاتك.</p></details>
+        <details><summary data-t="h5">ظهرت رسالة من Google Play Protect</summary><p data-t="h5t">تظهر لأن التطبيق ليس من متجر Google. تأكد أنك نزّلته بالرقم 8261593 أو من هذا الموقع، ثم اختر «مزيد من التفاصيل» و«التثبيت على أي حال».</p></details>
+        <details><summary data-t="h6">هل يحتاج إلى الإنترنت دائما؟</summary><p data-t="h6t">لا. الشاشة نفسها وتطبيقاتك المثبّتة تفتح دونه. يحتاجه المتجر والتحديثات فقط.</p></details>
       </div>
     </section>
 
@@ -90,13 +121,8 @@
         <div><dt data-t="f3">متجر داخل الشاشة</dt><dd data-t="f3t">تطبيقات يختارها Electro-Sat، تثبّتها دون رقم ولا رابط.</dd></div>
         <div><dt data-t="f4">بلغتك</dt><dd data-t="f4t">العربية والفرنسية والإنجليزية، ويتبع لغة التلفاز.</dd></div>
         <div><dt data-t="f5">يحدّث نفسه بإذنك</dt><dd data-t="f5t">يخبرك عند صدور نسخة جديدة، وتثبّتها من الشاشة نفسها.</dd></div>
+        <div><dt data-t="f6">لا حساب ولا تسجيل</dt><dd data-t="f6t">تفتحه وتستعمله مباشرة. وقائمة تطبيقاتك تبقى على تلفازك، فلا يرسلها Electro-Sat إلى أحد.</dd></div>
       </dl>
-    </section>
-
-    <section class="devices">
-      <h2 data-t="devices">يعمل على</h2>
-      <ul dir="ltr"><li>Android TV</li><li>Google TV</li><li>Android Box</li></ul>
-      <p data-t="android">يحتاج أندرويد 8.0 أو أحدث. تجد الإصدار في إعدادات الجهاز، ضمن «حول».</p>
     </section>
 
     <section class="contact" id="contact" hidden>
